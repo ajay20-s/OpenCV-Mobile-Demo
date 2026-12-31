@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>VisionLab | OpenCV Demo</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a class="brand" href="/">VISION<span>LAB</span></a><small>OPENCV · IMAGE PROCESSING</small></header>
+<main>
+<section class="hero"><div class="eyebrow">● LIVE COMPUTER VISION DEMO</div>
+<h1>See what an image<br><em>can tell us.</em></h1>
+<p>Upload a photo and explore computer vision with OpenCV. Detect faces, find edges, or transform the image in seconds.</p>
+<div class="chips"><span>Python</span><span>Flask</span><span>OpenCV</span><span>Mobile friendly</span></div></section>
+<section class="panel">
+<div class="heading"><div><small>01 / INPUT</small><h2>Choose an image</h2></div><label>JPG · PNG · WEBP · MAX 8 MB</label></div>
+<form method="post" enctype="multipart/form-data">
+<label class="drop" for="image"><b class="upload">↑</b><strong id="fileName">Tap to upload an image</strong><span>Choose a photo from your phone or computer</span><input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+<div class="preview" id="previewBox" hidden><img id="preview" alt="Selected image preview"></div>
+<div class="heading second"><div><small>02 / OPERATION</small><h2>Select an operation</h2></div></div>
+<div class="options">
+<label class="option active"><input type="radio" name="operation" value="faces" checked><b>▣</b><strong>Face detection</strong><span>Locate faces with green boxes</span></label>
+<label class="option"><input type="radio" name="operation" value="edges"><b>⌁</b><strong>Edge detection</strong><span>Highlight object boundaries</span></label>
+<label class="option"><input type="radio" name="operation" value="grayscale"><b>◐</b><strong>Grayscale</strong><span>Convert to shades of grey</span></label>
+<label class="option"><input type="radio" name="operation" value="blur"><b>◎</b><strong>Gaussian blur</strong><span>Soften details and reduce noise</span></label>
+</div><button class="submit" type="submit">Process image <span>→</span></button>
+</form>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+{% if result %}<section class="result"><div class="heading"><div><small>03 / OUTPUT</small><h2>{{ details.title }} result</h2></div><label class="success">✓ PROCESSED</label></div>
+<div class="resultimg"><img src="{{ result }}" alt="Processed image"></div>
+<p>{{ details.explanation }}</p><small class="dimensions">Input dimensions: {{ details.width }} × {{ details.height }} px</small><br><a class="download" href="{{ result }}" download="opencv-result.jpg">Download result ↓</a></section>{% endif %}
+</section>
+<section class="how"><small>HOW IT WORKS</small><div class="flow"><div><b>01</b><strong>Upload</strong><span>Select an image</span></div><i>→</i><div><b>02</b><strong>Process</strong><span>Flask + OpenCV</span></div><i>→</i><div><b>03</b><strong>View</strong><span>See the result</span></div></div></section>
+<footer>VISIONLAB · BUILT WITH OPENCV <span>Demo only · No identity recognition</span></footer>
+</main><script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
